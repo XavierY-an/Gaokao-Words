@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>老师后台</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="admin-shell">
+      <header class="admin-header">
+        <div>
+          <h1 class="admin-title">老师后台</h1>
+          <p class="admin-subtitle">查看学生学习进度、连续打卡、生词数量和最近完成情况。</p>
+        </div>
+        <a class="admin-link" href="./index.html">返回学生端</a>
+      </header>
+
+      <section class="admin-login" id="adminLoginCard">
+        <h2 class="sheet__title">输入管理口令</h2>
+        <p class="sheet__lead">首次使用时，请输入你在 Netlify 环境变量里设置的 <code>ADMIN_KEY</code>。</p>
+        <div class="field-grid">
+          <label class="field">
+            <span class="field__label">管理口令</span>
+            <input class="field__input" id="adminKeyInput" type="password" autocomplete="current-password" />
+          </label>
+        </div>
+        <div class="sheet-actions">
+          <button type="button" class="primary-btn sheet-btn" id="adminLoginBtn">进入后台</button>
+        </div>
+        <p class="sheet-card__hint" id="adminLoginError" hidden></p>
+      </section>
+
+      <section class="admin-panel" id="adminPanel" hidden>
+        <div class="admin-inline-form">
+          <input class="field__input" id="studentSearchInput" type="text" placeholder="搜索学生姓名 / 学号 / 班级" />
+          <button type="button" class="primary-btn sheet-btn" id="adminRefreshBtn">刷新</button>
+          <button type="button" class="link-ghost" id="adminLogoutBtn">退出</button>
+        </div>
+
+        <div class="admin-grid" id="dashboardStats"></div>
+
+        <div class="admin-main">
+          <section class="admin-card">
+            <div class="admin-card__head">
+              <h2 class="admin-card__title">学生列表</h2>
+              <span class="admin-muted" id="adminFetchedAt"></span>
+            </div>
+            <div class="admin-table-wrap" id="studentTableWrap"></div>
+          </section>
+
+          <section class="admin-card">
+            <div class="admin-card__head">
+              <h2 class="admin-card__title">学生详情</h2>
+              <span class="admin-muted" id="detailStudentCode"></span>
+            </div>
+            <div id="studentDetailPane" class="admin-detail-empty">点击左侧学生查看详情。</div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="./admin.js"></script>
+  </body>
+</html>
